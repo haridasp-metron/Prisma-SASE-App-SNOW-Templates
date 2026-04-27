@@ -1,0 +1,94 @@
+{
+  "remote_network_config": {
+    "name": "RN-test1",
+    "region_name": "US East",
+    "ecmp_load_balancing": "disable",
+    "ipsec_tunnel": "ipsec1",
+    "license_type": "FWAAS-SITE-50Mbps",
+    "protocol": {
+      "bgp": {
+        "enable": false,
+        "summarize_mobile_user_routes": false,
+        "originate_default_route": false,
+        "do_not_export_routes": false,
+        "min_route_adv_interval": "30"
+      }
+    }
+  },
+  "site_config": {
+    "type": "third-party-branch",
+    "longitude": "23.559324",
+    "latitude": "-55.3445566",
+    "city": "NY",
+    "country": "US",
+    "site_name": "site-test1",
+    "qos": {
+      "profile": "Default Profile"
+    }
+  },
+  "ipsec_tunnel_config": [
+    {
+      "name": "ipsec1",
+      "ike_gateway": "ike-1",
+      "tunnel_monitor": {
+        "enable": true,
+        "destination_ip": "192.168.0.1",
+        "proxy_id": "proxy_id_name_oo"
+      },
+      "proxy_id": [
+        {
+          "name": "proxy_id_v6_name_00",
+          "ip_version": "ipv6",
+          "local": "2001:db8:2::/64",
+          "remote": "2001:db8:1::/64",
+          "protocol": {
+            "number": 200
+          }
+        }
+      ],
+      "ipsec_advance_option": {
+        "ipsec_crypto_profile": "crypto_profile_ipsec",
+        "anti_replay": false,
+        "copy_tos": false,
+        "gre_encapsulation": false
+      }
+    }
+  ],
+  "ike_gateway_config": [
+    {
+      "name": "ike-1",
+      "authentication_details": {
+        "use_pre_shared_key": true,
+        "pre_shared_key": "nkmlxml",
+        "ike_local_identification": {
+          "type": "ufqdn",
+          "id": "device123@vpn.example.com"
+        },
+        "ike_peer_identification": {
+          "type": "ufqdn",
+          "id": "localUser@corp-network.com"
+        }
+      },
+      "branch_device_config": {
+        "ip_address": {
+          "type": "dynamic",
+          "ip": ""
+        }
+      },
+      "ike_advance_option": {
+        "ike_protocol_version": "ikev2-preferred",
+        "nat_traversal": false,
+        "ikev1": {
+          "crypto_profile_name": "Default-IKEv1-Profile"
+        },
+        "ikev2": {
+          "crypto_profile_name": "Default-IKEv2-Profile"
+        }
+      }
+    }
+  ],
+  "commit_details": {
+    "admin": "all",
+    "description": "all"
+  }
+}
