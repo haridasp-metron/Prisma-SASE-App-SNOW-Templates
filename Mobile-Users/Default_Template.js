@@ -5,7 +5,7 @@ const Template = {
             "name": "worldwide",
             "dns_suffix": "",
             "internal_dns_match": [{
-                "name": "North America And South America",
+                "name": "emea",
                 "domain_list": "",
                 "primary": {
                     "dns_server": ""
@@ -56,7 +56,7 @@ const Template = {
             "locations": "us-southeast, us-west-2"
         }]
     },
-    "authentication_profile": {
+    "authentication_profile": [{
         "name": "Test Authentication Profile",
         "allow_list": "all",
         "multi_factor_auth": {
@@ -71,12 +71,13 @@ const Template = {
             "realm": ""
         },
         "user_domain": "testdomain.com"
-    },
-    "authentication_settings": {
+    }],
+    "authentication_settings": [{
+        "authentication_profile": "Test Authentication Profile",
         "os": "Any",
         "authentication_message": "Enter login credentials",
         "user_credential_or_client_cert_required": false
-    },
+    }],
     "global_settings": {
         "agent_version": "6.2.8",
         "manual_gateway": [{
@@ -84,7 +85,7 @@ const Template = {
             "locations": "france-south"
         }]
     },
-    "agent_profile": {
+    "agent_profile": [{
         "name": "Test Agent Profile",
         "cookie_lifetime": {
             "lifetime_in_hours": 24,
@@ -220,8 +221,8 @@ const Template = {
                 }]
             }
         }
-    },
-    "tunnel_profile": {
+    }],
+    "tunnel_profile": [{
         "name": "Test Tunnel Profile",
         "os": "Mac",
         "source_user": "any",
@@ -254,7 +255,7 @@ const Template = {
             "name": "exclude_1.com",
             "ports": "9999"
         }]
-    },
+    }],
     "commit": {
         "admin": "all",
         "description": "Commit for mobile users workflow"

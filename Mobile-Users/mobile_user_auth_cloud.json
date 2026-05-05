@@ -1,0 +1,247 @@
+    {
+  "infrastructure_settings": {
+    "name": "metronlabsroot134",
+    "enable_wins": [
+      {
+        "name": "worldwide",
+        "primary": "8.8.8.8"
+      }
+    ],
+    "ipv6": true,
+    "portal_hostname": {
+      "selected_domain": "default_domain",
+      "default_domain": {
+        "hostname": "metronlabsroot134"
+      }
+    },
+    "ip_pools": [
+      {
+        "name": "worldwide",
+        "ip_pool": "100.92.0.0/16"
+      }
+    ],
+    "dns_servers": [
+      {
+        "name": "worldwide",
+        "internal_dns_match": [
+          {
+            "name": "emea"
+          }
+        ]
+      }
+    ]
+  },
+  "prisma_access_locations": {
+    "region": [
+      {
+        "name": "Europe",
+        "locations": "france-south"
+      },
+      {
+        "name": "North America",
+        "locations": "us-southeast, us-west-2"
+      }
+    ]
+  },
+  "authentication_profile": [
+    {
+      "name": "Azure Auth",
+      "allow_list": "all",
+      "user_domain": "testdomain.com",
+      "authentication_method": {
+        "method": "cloud",
+        "profile_name": "CAS-Azure"
+      }
+    }
+  ],
+  "authentication_settings": [
+    {
+      "authentication_profile": "Test Authentication Profile",
+      "os": "Any",
+      "authentication_message": "Enter login credentials"
+    }
+  ],
+  "global_settings": {
+    "agent_version": "6.2.8",
+    "manual_gateway": [
+      {
+        "name": "europe",
+        "locations": "france-south"
+      }
+    ]
+  },
+  "agent_profile": [
+    {
+      "name": "Test Agent Profile",
+      "cookie_lifetime": {
+        "lifetime_in_hours": 24
+      },
+      "cookie_encrypt_decrypt_cert": "Authentication Cookie Cert",
+      "generate_cookie": true,
+      "third_party_vpn_clients": "PAN Virtual Ethernet Adapter",
+      "save_user_credentials": "1",
+      "os": "Mac",
+      "machine_account_exists_with_serialno": "1",
+      "internal_host_detection": {
+        "hostname": "gpcloudservice.com",
+        "ip_address": "192.168.0.254"
+      },
+      "internal_host_detection_v6": {
+        "hostname": "gpcloudservice.com",
+        "ip_address": "2001:db8:85a3::8a2e:370:7334"
+      },
+      "agent_ui": {
+        "agent_user_override_timeout": "0",
+        "max_agent_user_overrides": "0",
+        "passcode": "JuRN%phV!$#[?~2_S7",
+        "uninstall_password": "JuRN%phV!$#[?~2_S7",
+        "welcome_page": "factory-default"
+      },
+      "gp_app_config": [
+        {
+          "name": "tunnel-mtu",
+          "value": "1400"
+        },
+        {
+          "name": "connect-method",
+          "value": "on-demand"
+        }
+      ],
+      "custom_checks": {
+        "criteria": {
+          "plist": [
+            {
+              "name": "Example PLIST",
+              "negate": false,
+              "key": [
+                {
+                  "name": "KeyName",
+                  "negate": false,
+                  "value": "SomeValue"
+                }
+              ]
+            }
+          ],
+          "registry_key": [
+            {
+              "name": "ExampleRegistryKey",
+              "default_value_data": "defaultVal",
+              "negate": false,
+              "registry_value": [
+                {
+                  "name": "RegistryValueName",
+                  "negate": false,
+                  "value_data": "ValueContent"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "gateways": {
+        "external": {
+          "list": [
+            {
+              "name": "Prisma Access",
+              "manual": true,
+              "priority_rule": [
+                {
+                  "name": "Any",
+                  "priority": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "internal": {
+          "list": [
+            {
+              "name": "Prisma Access Internal Gateway"
+            }
+          ]
+        }
+      },
+      "hip_collection": {
+        "certificate_profile": "EDL-Hosting-Service-Profile",
+        "collect_hip_data": true,
+        "max_wait_time": "10",
+        "custom_checks": {
+          "mac_os": {},
+          "windows": {}
+        },
+        "exclusion": {
+          "category": [
+            {
+              "name": "Antivirus",
+              "vendor": [
+                {
+                  "name": "Symantec",
+                  "product": [
+                    "Symantec Endpoint Protection"
+                  ]
+                },
+                {
+                  "name": "McAfee",
+                  "product": [
+                    "McAfee VirusScan"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Firewall",
+              "vendor": [
+                {
+                  "name": "Palo Alto Networks",
+                  "product": [
+                    "Traps"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "tunnel_profile": [
+    {
+      "name": "Test Tunnel Profile",
+      "os": "Mac",
+      "source_user": "any",
+      "cookie_lifetime": {
+        "lifetime_in_hours": 24
+      },
+      "cookie_encrypt_decrypt_cert": "Authentication Cookie Cert",
+      "generate_cookie": true,
+      "retrieve_framed_ip_address": false,
+      "no_direct_access_to_local_network": false,
+      "exclude_applications": "zoom.com ,netflix.com",
+      "include_applications": "exclude-app",
+      "include_domains": [
+        {
+          "name": "exclude_1.com",
+          "ports": "9999"
+        },
+        {
+          "name": "exclude.sh",
+          "ports": "77"
+        }
+      ],
+      "exclude_domains": [
+        {
+          "name": "flipkart",
+          "ports": "50"
+        },
+        {
+          "name": "hotstar.com",
+          "ports": "55, 56"
+        }
+      ]
+    }
+  ],
+  "commit": {
+    "admin": "all",
+    "description": "Commit for mobile users workflow"
+  }
+}
