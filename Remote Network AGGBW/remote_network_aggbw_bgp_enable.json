@@ -1,0 +1,117 @@
+{
+  "ike_gateway_config": [
+    {
+      "name": "Test-IKE-Gateway-31st",
+      "authentication_details": {
+        "use_pre_shared_key": true,
+        "pre_shared_key": "Demokey",
+        "certificate_details": {},
+        "ike_peer_identification": {
+          "type": "ufqdn",
+          "id": "device123@vpn.example.com"
+        },
+        "ike_local_identification": {
+          "type": "ufqdn",
+          "id": "localUser@corp-network.com"
+        }
+      },
+      "branch_device_config": {
+        "ip_address": {
+          "type": "static",
+          "ip": "192.168.0.1"
+        },
+        "passive_mode": false,
+        "fragmentation": false
+      },
+      "ike_advance_option": {
+        "ike_protocol_version": "ikev2-preferred",
+        "ikev1": {
+          "crypto_profile_name": "Default-IKEv1-Profile"
+        },
+        "ikev2": {
+          "crypto_profile_name": "Default-IKEv2-Profile"
+        },
+        "nat_traversal": true
+      }
+    }
+  ],
+  "ipsec_tunnel_config": [
+    {
+      "name": "Test-IPSec-Tunnel-31st",
+      "ike_gateway": "Test-IKE-Gateway-31st",
+      "proxy_id": [
+        {
+          "ip_version": "ipv4",
+          "name": "proxy_id_name_tzxcer",
+          "protocol": {
+            "tcp": {
+              "local_port": 80,
+              "remote_port": 81
+            }
+          },
+          "local": "192.168.1.0/24",
+          "remote": "10.10.10.0/24"
+        },
+        {
+          "ip_version": "ipv6",
+          "name": "proxy_id_v6_name_tqwere",
+          "protocol": {
+            "number": 200
+          },
+          "local": "2001:db8:1::/64",
+          "remote": "2001:db8:2::/64"
+        }
+      ],
+      "ipsec_advance_option": {
+        "ipsec_crypto_profile": "crypto_profile_ipsec",
+        "anti_replay": true,
+        "copy_tos": false,
+        "gre_encapsulation": false
+      },
+      "tunnel_monitor": {
+        "enable": true,
+        "destination_ip": "192.168.0.1",
+        "proxy_id": "proxy_id_name_t"
+      }
+    }
+  ],
+  "remote_network_config": {
+    "name": "Remote Networks Workflow 31st",
+    "region_name": "Bolivia",
+    "allocated_bandwidth": 90,
+    "qos": {
+      "customized": true,
+      "profile": "Default Profile",
+      "guaranteed_ratio": 59
+    },
+    "ecmp_load_balancing": "disable",
+    "license_type": "FWAAS-AGGREGATE",
+    "protocol": {
+      "bgp": {
+        "enable": true,
+        "summarize_mobile_user_routes": true,
+        "originate_default_route": true,
+        "do_not_export_routes": true,
+        "peer_as": "11",
+        "min_route_adv_interval": "30",
+        "peer_ip_address": "10.97.0.0/24",
+        "local_ip_address": "10.97.0.0/24",
+        "secret": "gdjhgkj",
+        "peering_type": "exchange-v6-over-v6"
+      },
+      "bgp_peer": {
+        "peer_ip_address": "10.97.0.0/24",
+        "local_ip_address": "10.97.0.0",
+        "secret": "undefined"
+      }
+    },
+    "subnets": [
+      "10.98.0.0/24",
+      "10.97.0.0/24"
+    ]
+  },
+  "commit_details": {
+    "admin": "all",
+    "description": "Commit for Remote Networks Workflow"
+  }
+}
