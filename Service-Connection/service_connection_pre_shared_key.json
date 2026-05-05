@@ -1,0 +1,116 @@
+{
+  "service_connection": {
+    "name": "Flow-TEST-Service-Connection",
+    "backup_SC": "TEST2",
+    "region": "Andorra",
+    "source_nat": true,
+    "nat_pool": "10.0.0.0/26",
+    "subnets": [
+      "10.0.0.0/24",
+      "192.168.1.0/24",
+      "172.16.5.0/28"
+    ],
+    "protocol": {
+      "bgp": {
+        "enable": true,
+        "summarize_mobile_user_routes": true,
+        "fast_failover": false,
+        "originate_default_route": false,
+        "use_different_bgp_peer_for_secondary_tunnel": false,
+        "no_export_community": "Disabled",
+        "do_not_export_routes": true,
+        "local_ip_address": "192.168.0.1",
+        "peer_as": "64512",
+        "peer_ip_address": "192.168.0.2",
+        "secret": "demoSecret"
+      }
+    },
+    "bgp_peer": {
+      "local_ip_address": "192.168.1.3",
+      "peer_as": "64512",
+      "peer_ip_address": "192.168.1.4",
+      "secret": "demoSecret"
+    },
+    "qos": {
+      "qos_profile": "Default Profile"
+    },
+    "commit_details": {
+      "admin": "all",
+      "description": "Commit for service connection workflow"
+    }
+  },
+  "ipsec_tunnel": {
+    "name": "Flow-Test-IPSec-Tunnel",
+    "anti_replay": true,
+    "copy_tos": false,
+    "enable_gre_encapsulation": false,
+    "tunnel_monitor": {
+      "enable": true,
+      "destination_ip": "192.168.0.1",
+      "proxy_id": "proxy_id_name"
+    },
+    "auto_key": {
+      "ipsec_crypto_profile": "crypto_profile_ipsec",
+      "proxy_id": [
+        {
+          "ip_version": "ipv4",
+          "name": "proxy_id_name",
+          "local": "192.168.1.0/24",
+          "remote": "10.10.10.0/24",
+          "protocol": {
+            "tcp": {
+              "local_port": 80,
+              "remote_port": 81
+            }
+          }
+        },
+        {
+          "ip_version": "ipv6",
+          "name": "proxy_id_v6_name",
+          "local": "2001:db8:1::/64",
+          "remote": "2001:db8:2::/64",
+          "protocol": {
+            "number": 200
+          }
+        }
+      ]
+    }
+  },
+  "ike_gateway": {
+    "name": "flow-TEST-gateway-02",
+    "authentication": {
+      "pre_shared_key": {
+        "key": "Demokey"
+      }
+    },
+    "peer_id": {
+      "type": "ufqdn",
+      "id": "device123@vpn.example.com"
+    },
+    "local_id": {
+      "type": "ufqdn",
+      "id": "localUser@corp-network.com"
+    },
+    "protocol": {
+      "version": "ikev2-preferred",
+      "ikev1": {
+        "ike_crypto_profile": "Default-IKEv1-Profile"
+      },
+      "ikev2": {
+        "ike_crypto_profile": "Default-IKEv2-Profile"
+      }
+    },
+    "protocol_common": {
+      "nat_traversal": {
+        "enable": true
+      },
+      "passive_mode": true,
+      "fragmentation": {
+        "enable": false
+      }
+    },
+    "peer_address": {
+      "ip": "192.168.0.1"
+    }
+  }
+}
